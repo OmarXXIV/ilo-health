@@ -94,17 +94,29 @@ def show_power():
         check(f"Power supply {number}", health)
 
 
-# TODO (exercise): write show_ilo() that prints the iLO firmware version
-# from /redfish/v1/Managers/1/, then call it below.
 def show_ilo():
     managers = get("/redfish/v1/Managers/1/")
     print("\n=== iLO ===")
     print(f"Firmware Version: {managers.get('FirmwareVersion')}")
+try:
+    show_system()
+    show_thermal()
+    show_power()
+    show_ilo()
+except requests.exceptions.ConnectionError as error:
+    print("iLO can't be reached (wrong IP, cable unplugged)")
+    print(f"Details: {error}")
+    raise SystemExit(1)
 
-show_system()
-show_thermal()
-show_power()
-show_ilo()
+except requests.exceptions.Timeout as error:
+    print("iLO didn't answer in time")
+    print(f"Details: {error}")
+    raise SystemExit(1)
+
+except requests.exceptions.HTTPError as error:
+    print("iLO rejected the request. Check ILO_USER and ILO_PASS.")
+    print(f"Details: {error}")
+    raise SystemExit(1)
 
 print("\n=== SUMMARY ===")
 if problems:
