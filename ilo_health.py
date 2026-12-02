@@ -70,7 +70,10 @@ def show_thermal():
         reading = temp.get("ReadingCelsius")
         limit = temp.get("UpperThresholdCritical")
         health = health_of(temp)
-        print(f"{name:<30} {reading}°C  (critical at {limit}°C)  {health}")
+
+        limit_text = "(limit not set)" if not limit else f"(critical at {limit}°C)"
+
+        print(f"{name:<30} {reading}°C  {limit_text}  {health}")
         check(name, health)
 
 
