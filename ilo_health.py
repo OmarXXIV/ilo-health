@@ -96,11 +96,15 @@ def show_power():
 
 # TODO (exercise): write show_ilo() that prints the iLO firmware version
 # from /redfish/v1/Managers/1/, then call it below.
-
+def show_ilo():
+    managers = get("/redfish/v1/Managers/1/")
+    print("\n=== iLO ===")
+    print(f"Firmware Version: {managers.get('FirmwareVersion')}")
 
 show_system()
 show_thermal()
 show_power()
+show_ilo()
 
 print("\n=== SUMMARY ===")
 if problems:
