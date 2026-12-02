@@ -4,7 +4,8 @@ import urllib3
 
 urllib3.disable_warnings(urllib3.exceptions.InsecureRequestWarning)
 
-ILO_HOST = os.environ.get("ILO_HOST", "192.168.1.184")
+# Required: set ILO_HOST, ILO_USER and ILO_PASS as environment variables (see README)
+ILO_HOST = os.environ["ILO_HOST"]
 ILO_USER = os.environ["ILO_USER"]
 ILO_PASS = os.environ["ILO_PASS"]
 BASE_URL = f"https://{ILO_HOST}"
