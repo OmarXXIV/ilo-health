@@ -4,13 +4,14 @@ import urllib3
 
 urllib3.disable_warnings(urllib3.exceptions.InsecureRequestWarning)
 
-# Required: set ILO_HOST, ILO_USER and ILO_PASS as environment variables (see README)
+# Required: set ILO_HOST, ILO_USER and ILO_PASS as environment variables (see README)ok now
 ILO_HOST = os.environ["ILO_HOST"]
 ILO_USER = os.environ["ILO_USER"]
 ILO_PASS = os.environ["ILO_PASS"]
 BASE_URL = f"https://{ILO_HOST}"
 
 problems = []   # every unhealthy part gets added to this list
+report = {}
 
 
 def get(path):
@@ -47,6 +48,11 @@ def show_system():
     print("Memory (GB): ", system.get("MemorySummary", {}).get("TotalSystemMemoryGiB"))
     check("Overall system", health_of(system))
 
+    report["system"] = {"Model: ": system.get("Model"),
+           "Serial": system.get("SerialNumber"),
+           "Health": health_of(system),
+           "Memory(GB)": system.get("MemorySummary", {}).get("TotalSystemMemoryGiB"),
+           "Power": system.get("PowerState")}
 
 def show_thermal():
     thermal = get("/redfish/v1/Chassis/1/Thermal/")
