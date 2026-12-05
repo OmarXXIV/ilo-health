@@ -1,25 +1,8 @@
-import os
+from ilo import get
 import requests
-import urllib3
-
-urllib3.disable_warnings(urllib3.exceptions.InsecureRequestWarning)
-
-# Required: set ILO_HOST, ILO_USER and ILO_PASS as environment variables (see README)ok now
-ILO_HOST = os.environ["ILO_HOST"]
-ILO_USER = os.environ["ILO_USER"]
-ILO_PASS = os.environ["ILO_PASS"]
-BASE_URL = f"https://{ILO_HOST}"
 
 problems = []   # every unhealthy part gets added to this list
 report = {}
-
-
-def get(path):
-    """Ask iLO for one Redfish page and return it as a dictionary."""
-    response = requests.get(BASE_URL + path, auth=(ILO_USER, ILO_PASS),
-                            verify=False, timeout=10)
-    response.raise_for_status()
-    return response.json()
 
 
 def health_of(item):
@@ -70,6 +53,11 @@ def show_thermal():
         check(name, health)
 
     print("\n=== TEMPERATURES ===")
+
+    report["temperatures"] = {temp.get("Name") or "Unknown Sensor": temp.get("ReadingCelsius")
+                              for temp in thermal.get("Temperatures", [])
+                              if is_present(temp)}
+
     for temp in thermal.get("Temperatures", []):
         if not is_present(temp):
             continue
