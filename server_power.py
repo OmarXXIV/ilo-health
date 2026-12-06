@@ -3,7 +3,7 @@ from ilo import get, post
 import requests
 
 # acceptable cmds
-reset_type_names = {"on": "On", "off": "PushPowerButton", "restart": "ForceRestart"}
+reset_type_names = {"on": "On", "off": "PushPowerButton", "forceoff": "ForceOff","restart": "ForceRestart"}
 
 def power_setting(user_input):
     user_input = user_input.lower()
@@ -18,8 +18,8 @@ def power_setting(user_input):
     new_power_state = f"{server_model} is now: {"restarting" if user_input == "restart" else user_input}"
 
 
-    # compares input to power state before issuing On/Off/Restart to the server
-    if user_input == "off" and power_state == "Off":
+    # compares input to power state before issuing On/Off/ForceOff/Restart to the server
+    if user_input in ("off","forceoff") and power_state == "Off":
         print(f"!! {server_model} is already {power_state} !!")
     # checks if the server is on before pressing power on again
     elif user_input == "on" and power_state == "On":
@@ -27,7 +27,9 @@ def power_setting(user_input):
     # checked if the server is off so it does not allow restart
     elif user_input == "restart" and power_state == "Off":
         print(f"!! {server_model} is off, cannot restart !!")
-
+    elif user_input == "forceoff":
+        post(reset_path, {"ResetType": reset_type_names[user_input]})
+        print(f"!! {server_model} is being forced off !!")
     else:
         post(reset_path, {"ResetType": reset_type_names[user_input]})
         print(new_power_state)
@@ -39,7 +41,7 @@ if __name__ == "__main__":
         if len(sys.argv) > 1 and sys.argv[1].lower() in reset_type_names:
             power_setting(sys.argv[1])
         else:
-            print("Usage: server_power.py on|off|restart")
+            print("Usage: server_power.py on|off|forceoff|restart")
             raise SystemExit(1)
 
     except requests.exceptions.ConnectionError as error:
