@@ -31,7 +31,7 @@ def power_setting(user_input):
         post(reset_path, {"ResetType": reset_type_names[user_input]})
         print(new_power_state)
 
-# checks if the file is being ran directly or from another file after being imported
+# checks if the file is being run directly or from another file after being imported
 # only run the code when the file is run directly
 if __name__ == "__main__":
     try:
