@@ -36,7 +36,7 @@ try:
     if len(sys.argv) > 1 and sys.argv[1].lower() in reset_type_names:
         power_setting(sys.argv[1])
     else:
-        print("Usage: server_power.py on|off|restart")
+        print("Usage: server_manual_power.py on|off|restart")
         raise SystemExit(1)
 
 except requests.exceptions.ConnectionError as error:
