@@ -31,25 +31,27 @@ def power_setting(user_input):
         post(reset_path, {"ResetType": reset_type_names[user_input]})
         print(new_power_state)
 
+# checks if the file is being ran directly or from another file after being imported
+# only run the code when the file is run directly
+if __name__ == "__main__":
+    try:
+        if len(sys.argv) > 1 and sys.argv[1].lower() in reset_type_names:
+            power_setting(sys.argv[1])
+        else:
+            print("Usage: server_power.py on|off|restart")
+            raise SystemExit(1)
 
-try:
-    if len(sys.argv) > 1 and sys.argv[1].lower() in reset_type_names:
-        power_setting(sys.argv[1])
-    else:
-        print("Usage: server_manual_power.py on|off|restart")
+    except requests.exceptions.ConnectionError as error:
+        print("iLO can't be reached (wrong IP, cable unplugged)")
+        print(f"Details: {error}")
         raise SystemExit(1)
 
-except requests.exceptions.ConnectionError as error:
-    print("iLO can't be reached (wrong IP, cable unplugged)")
-    print(f"Details: {error}")
-    raise SystemExit(1)
+    except requests.exceptions.Timeout as error:
+        print("iLO didn't answer in time")
+        print(f"Details: {error}")
+        raise SystemExit(1)
 
-except requests.exceptions.Timeout as error:
-    print("iLO didn't answer in time")
-    print(f"Details: {error}")
-    raise SystemExit(1)
-
-except requests.exceptions.HTTPError as error:
-    print("iLO rejected the request.")
-    print(f"Details: {error}")
-    raise SystemExit(1)
+    except requests.exceptions.HTTPError as error:
+        print("iLO rejected the request.")
+        print(f"Details: {error}")
+        raise SystemExit(1)

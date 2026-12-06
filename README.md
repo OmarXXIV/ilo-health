@@ -79,6 +79,8 @@ Firmware Version: iLO 4 v2.82
 === SUMMARY ===
 All checks passed. Server is healthy.
 ```
+
+
  
 ## What I learned
  
