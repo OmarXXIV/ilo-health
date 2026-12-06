@@ -6,6 +6,7 @@ import requests
 reset_type_names = {"on": "On", "off": "PushPowerButton", "restart": "ForceRestart"}
 
 def power_setting(user_input):
+    user_input = user_input.lower()
     # pulls server information
     system = get("/redfish/v1/Systems/1/")
     server_model = system.get("Model")
