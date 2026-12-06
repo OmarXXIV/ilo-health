@@ -12,7 +12,7 @@ def power_setting(user_input):
     server_model = system.get("Model")
     # gets the power state of the server
     power_state = system.get("PowerState")
-    # path for sending the power On/Off/Restart
+    # path for sending the power On/Off/ForceOff/Restart
     reset_path = "/redfish/v1/Systems/1/Actions/ComputerSystem.Reset/"
     # power state after the cmd
     new_power_state = f"{server_model} is now: {"restarting" if user_input == "restart" else user_input}"
