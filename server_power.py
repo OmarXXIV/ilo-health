@@ -1,5 +1,5 @@
 import sys
-from ilo import get, post
+from ilo import get_power_state, get_server_model, post
 import requests
 
 # acceptable cmds
@@ -7,15 +7,14 @@ reset_type_names = {"on": "On", "off": "PushPowerButton", "forceoff": "ForceOff"
 
 def power_setting(user_input):
     user_input = user_input.lower()
-    # pulls server information
-    system = get("/redfish/v1/Systems/1/")
-    server_model = system.get("Model")
+    server_model = get_server_model()
     # gets the power state of the server
-    power_state = system.get("PowerState")
+    power_state = get_power_state()
     # path for sending the power On/Off/ForceOff/Restart
     reset_path = "/redfish/v1/Systems/1/Actions/ComputerSystem.Reset/"
     # power state after the cmd
     new_power_state = f"{server_model} is now: {"restarting" if user_input == "restart" else user_input}"
+
 
 
     # compares input to power state before issuing On/Off/ForceOff/Restart to the server
