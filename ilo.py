@@ -11,6 +11,7 @@ ILO_PASS = os.environ["ILO_PASS"]
 BASE_URL = f"https://{ILO_HOST}"
 
 
+
 def get(path):
     """Ask iLO for one Redfish page and return it as a dictionary."""
     response = requests.get(BASE_URL + path, auth=(ILO_USER, ILO_PASS),
@@ -25,3 +26,11 @@ def post(path, data):
                              verify=False, timeout=10)
     response.raise_for_status()
     return response.json()
+
+def the_server_model():
+    system = get("/redfish/v1/Systems/1/")
+    return system.get("Model")
+
+def get_power_state():
+    system = get("/redfish/v1/Systems/1/")
+    return system.get("PowerState")
