@@ -27,7 +27,7 @@ def post(path, data):
     response.raise_for_status()
     return response.json()
 
-def the_server_model():
+def get_server_model():
     system = get("/redfish/v1/Systems/1/")
     return system.get("Model")
 
