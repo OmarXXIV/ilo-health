@@ -13,8 +13,7 @@ def power_setting(user_input):
     # path for sending the power On/Off/ForceOff/Restart
     reset_path = "/redfish/v1/Systems/1/Actions/ComputerSystem.Reset/"
     # power state after the cmd
-    new_power_state = f"{server_model} is now: {"restarting" if user_input == "restart" else user_input}"
-
+    new_power_state = f"{server_model} is now: {"restarting" if user_input == "restart" else f"powering {user_input}"}"
 
 
     # compares input to power state before issuing On/Off/ForceOff/Restart to the server
